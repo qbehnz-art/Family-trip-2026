@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>California & Las Vegas Family Adventure 2026</title>
+<style>
+:root{
+  --navy:#071A2C;
+  --blue:#0F5C8C;
+  --sky:#D9EEF8;
+  --gold:#D6A94A;
+  --sand:#FFF8EC;
+  --white:#FFFFFF;
+  --ink:#17212B;
+  --muted:#687789;
+  --line:rgba(255,255,255,.22);
+  --shadow:0 24px 60px rgba(7,26,44,.18);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, Arial, Helvetica, sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(214,169,74,.22), transparent 30%),
+    radial-gradient(circle at 80% 10%, rgba(15,92,140,.18), transparent 28%),
+    linear-gradient(180deg,#F7FBFF 0%, #FFF8EC 55%, #F8FAFC 100%);
+}
+.hero{
+  min-height:420px;
+  padding:38px 22px 80px;
+  position:relative;
+  overflow:hidden;
+  color:white;
+  background:
+    linear-gradient(135deg,rgba(7,26,44,.96),rgba(15,92,140,.92)),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80');
+  background-size:cover;
+  background-position:center;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:auto -10% -80px -10%;
+  height:170px;
+  background:#F7FBFF;
+  transform:rotate(-3deg);
+}
+.hero-inner{
+  max-width:1180px;
+  margin:0 auto;
+  position:relative;
+  z-index:2;
+}
+.pill{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(10px);
+  border-radius:999px;
+  padding:10px 14px;
+  font-size:14px;
+  letter-spacing:.3px;
+}
+h1{
+  font-size:clamp(38px,7vw,84px);
+  line-height:.95;
+  margin:28px 0 16px;
+  max-width:920px;
+}
+.subtitle{
+  max-width:760px;
+  font-size:clamp(17px,2.5vw,23px);
+  color:rgba(255,255,255,.86);
+  line-height:1.45;
+}
+.guest-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+}
+.guest{
+  background:rgba(255,255,255,.14);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:12px 16px;
+  backdrop-filter:blur(10px);
+}
+.wrap{
+  max-width:1180px;
+  margin:-54px auto 70px;
+  padding:0 18px;
+  position:relative;
+  z-index:5;
+}
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:18px;
+}
+.metric{
+  background:white;
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(7,26,44,.06);
+}
+.metric .num{font-size:34px;font-weight:800;color:var(--blue)}
+.metric .label{color:var(--muted);font-size:14px;margin-top:4px}
+.panel{
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(7,26,44,.08);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+  padding:22px;
+  margin:18px 0;
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:space-between;
+  align-items:center;
+}
+button{
+  border:0;
+  border-radius:999px;
+  padding:11px 16px;
+  background:var(--navy);
+  color:white;
+  cursor:pointer;
+  font-weight:700;
+  box-shadow:0 8px 18px rgba(7,26,44,.18);
+}
+button.secondary{background:white;color:var(--navy);border:1px solid rgba(7,26,44,.14)}
+.route{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  color:var(--muted);
+}
+.route span{
+  background:#F0F7FC;
+  color:var(--blue);
+  padding:9px 13px;
+  border-radius:999px;
+  font-weight:700;
+}
+.timeline{
+  display:grid;
+  gap:14px;
+}
+.day-card{
+  background:white;
+  border:1px solid rgba(7,26,44,.08);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 14px 34px rgba(7,26,44,.08);
+}
+.day-head{
+  display:grid;
+  grid-template-columns:92px 1fr auto;
+  gap:14px;
+  align-items:center;
+  padding:18px;
+  cursor:pointer;
+}
+.datebox{
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  color:white;
+  border-radius:18px;
+  text-align:center;
+  padding:11px 8px;
+}
+.datebox b{display:block;font-size:22px}
+.datebox small{font-size:12px;color:rgba(255,255,255,.8)}
+.day-title h3{margin:0;font-size:21px}
+.day-title p{margin:6px 0 0;color:var(--muted)}
+.tag{
+  display:inline-block;
+  font-size:12px;
+  font-weight:800;
+  background:#FFF2CE;
+  color:#815C08;
+  padding:6px 9px;
+  border-radius:999px;
+  margin-top:8px;
+}
+.chev{font-size:24px;color:var(--blue);transition:.2s}
+.day-card.open .chev{transform:rotate(180deg)}
+.day-body{
+  display:none;
+  padding:0 18px 20px 124px;
+}
+.day-card.open .day-body{display:block}
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.info{
+  background:#F7FBFF;
+  border:1px solid rgba(15,92,140,.10);
+  border-radius:18px;
+  padding:15px;
+}
+.info h4{margin:0 0 10px;color:var(--blue)}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:7px 0}
+.highlight{
+  border-left:5px solid var(--gold);
+  background:var(--sand);
+}
+.checklist{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.check{
+  background:white;
+  border:1px solid rgba(7,26,44,.10);
+  border-radius:18px;
+  padding:14px;
+}
+input[type="checkbox"]{transform:scale(1.15);margin-right:8px}
+.footer{
+  text-align:center;
+  color:var(--muted);
+  padding:35px 18px 50px;
+}
+@media(max-width:850px){
+  .dashboard{grid-template-columns:repeat(2,1fr)}
+  .day-head{grid-template-columns:72px 1fr auto}
+  .day-body{padding:0 16px 18px}
+  .grid2{grid-template-columns:1fr}
+  .checklist{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .dashboard{grid-template-columns:1fr}
+  h1{font-size:42px}
+}
+@media print{
+  button{display:none}
+  .hero{min-height:auto;padding:28px;color:white}
+  .wrap{margin:0}
+  .day-body{display:block!important;padding:0 18px 20px}
+  .day-card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="pill">Premium Interactive Itinerary • July 4 - July 15, 2026</div>
+    <h1>California & Las Vegas Family Adventure</h1>
+    <p class="subtitle">
+      A curated family journey through the Bay Area, Napa Valley, San Francisco, Los Angeles, Universal Studios Hollywood, and Las Vegas.
+    </p>
+    <div class="guest-strip">
+      <div class="guest"><strong>Guests:</strong> Dra. Cathy</div>
+      <div class="guest"><strong>Guests:</strong> Lustre Family</div>
+      <div class="guest"><strong>Host:</strong> Ariella Marjorie</div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+<section class="dashboard">
+  <div class="metric"><div class="num">12</div><div class="label">Trip Days</div></div>
+  <div class="metric"><div class="num">4</div><div class="label">Major Destinations</div></div>
+  <div class="metric"><div class="num">25+</div><div class="label">Stops & Experiences</div></div>
+  <div class="metric"><div class="num">1</div><div class="label">Family Adventure</div></div>
+</section>
+
+<section class="panel toolbar">
+  <div>
+    <h2 style="margin:0 0 8px">Trip Command Center</h2>
+    <div class="route"><span>Fairfield</span> → <span>Napa</span> → <span>San Francisco</span> → <span>Los Angeles</span> → <span>Las Vegas</span> → <span>Fairfield</span></div>
+  </div>
+  <div>
+    <button onclick="expandAll()">Expand All</button>
+    <button class="secondary" onclick="collapseAll()">Collapse All</button>
+    <button class="secondary" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 style="margin-top:0">Daily Interactive Timeline</h2>
+  <div class="timeline">
+
+    <article class="day-card open">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>04</b><small>SAT</small></div>
+        <div class="day-title">
+          <h3>Dra. Cathy Arrival at SFO</h3>
+          <p>Relaxed arrival day, lunch, and welcome dinner.</p>
+          <span class="tag">Arrival Day</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="grid2">
+          <div class="info">
+            <h4>Plan</h4>
+            <ul>
+              <li>Pick up Dra. Cathy at SFO.</li>
+              <li>Lunch after arrival.</li>
+              <li>Keep the day light due to jet lag.</li>
+            </ul>
+          </div>
+          <div class="info highlight">
+            <h4>Dinner</h4>
+            <ul><li>Shabuya</li></ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>05</b><small>SUN</small></div>
+        <div class="day-title">
+          <h3>Napa Valley Day</h3>
+          <p>Welcome sign, V. Sattui Winery, St. Helena, and optional castle stop.</p>
+          <span class="tag">Wine Country</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="grid2">
+          <div class="info">
+            <h4>Route</h4>
+            <ul>
+              <li>Welcome to Napa Valley Sign</li>
+              <li>V. Sattui Winery in St. Helena</li>
+              <li>Downtown St. Helena</li>
+              <li>Optional: Castello di Amorosa</li>
+              <li>Return to Fairfield for dinner</li>
+            </ul>
+          </div>
+          <div class="info highlight">
+            <h4>V. Sattui Activities</h4>
+            <ul>
+              <li>Wine tasting</li>
+              <li>Deli and picnic grounds</li>
+              <li>Souvenir shopping</li>
+              <li>Family photos</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>06</b><small>MON</small></div>
+        <div class="day-title">
+          <h3>Shopping Day</h3>
+          <p>Nike Clearance Store in San Leandro or Livermore premium shopping.</p>
+          <span class="tag">Shopping</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="grid2">
+          <div class="info">
+            <h4>Option A</h4>
+            <ul><li>Nike Clearance Store - San Leandro</li></ul>
+          </div>
+          <div class="info">
+            <h4>Option B</h4>
+            <ul><li>San Francisco Premium Outlets - Livermore</li></ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>07</b><small>TUE</small></div>
+        <div class="day-title">
+          <h3>Lustre Family Arrival</h3>
+          <p>Terminal 3 arrival at SFO, home check-in, rest, and welcome dinner.</p>
+          <span class="tag">Arrival Day</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="grid2">
+          <div class="info">
+            <h4>Arrival Details</h4>
+            <ul>
+              <li>Arrival: 11:19 AM</li>
+              <li>Terminal 3, SFO</li>
+              <li>Home check-in and rest</li>
+            </ul>
+          </div>
+          <div class="info highlight">
+            <h4>Dinner</h4>
+            <ul><li>Pampas Brazilian Steakhouse</li></ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>08</b><small>WED</small></div>
+        <div class="day-title">
+          <h3>San Francisco Day</h3>
+          <p>Classic postcard route through the city.</p>
+          <span class="tag">Bay Area Icons</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="info">
+          <h4>Suggested Route</h4>
+          <ul>
+            <li>Palace of Fine Arts</li>
+            <li>Golden Gate Bridge</li>
+            <li>Fisherman's Wharf</li>
+            <li>Pier 39</li>
+            <li>Lombard Street</li>
+            <li>Chase Center</li>
+            <li>Twin Peaks</li>
+            <li>Dinner in San Francisco or return to Fairfield</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>09</b><small>THU</small></div>
+        <div class="day-title">
+          <h3>Travel to Los Angeles</h3>
+          <p>Long drive day with a scenic Pismo Beach Pier stop.</p>
+          <span class="tag">Road Trip</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="grid2">
+          <div class="info">
+            <h4>Travel Plan</h4>
+            <ul>
+              <li>Depart Fairfield around 6:00 AM.</li>
+              <li>Recommended stop: Pismo Beach Pier.</li>
+              <li>Arrive in Los Angeles in the evening.</li>
+            </ul>
+          </div>
+          <div class="info">
+            <h4>Evening</h4>
+            <ul>
+              <li>Check into hotel (TBA).</li>
+              <li>Relax and prepare for Universal Studios.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>10</b><small>FRI</small></div>
+        <div class="day-title">
+          <h3>Universal Studios Hollywood</h3>
+          <p>Kids with Express Pass, adults with General Admission tickets.</p>
+          <span class="tag">Theme Park</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="grid2">
+          <div class="info highlight">
+            <h4>Tickets</h4>
+            <ul>
+              <li>2 kids: Universal Studios Hollywood Express Pass.</li>
+              <li>Adults: Universal Studios Hollywood General Admission Tickets.</li>
+            </ul>
+          </div>
+          <div class="info">
+            <h4>Recommended Attractions</h4>
+            <ul>
+              <li>Studio Tour</li>
+              <li>Super Nintendo World</li>
+              <li>The Wizarding World of Harry Potter</li>
+              <li>Jurassic World</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>11</b><small>SAT</small></div>
+        <div class="day-title">
+          <h3>Los Angeles Highlights</h3>
+          <p>Hollywood, Griffith Observatory, Crypto.com Arena, and Santa Monica.</p>
+          <span class="tag">LA Tour</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="info">
+          <h4>Route</h4>
+          <ul>
+            <li>Hollywood Walk of Fame</li>
+            <li>Griffith Observatory</li>
+            <li>Crypto.com Arena</li>
+            <li>Santa Monica Pier</li>
+            <li>Dinner in the Santa Monica area</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>12</b><small>SUN</small></div>
+        <div class="day-title">
+          <h3>Travel to Las Vegas</h3>
+          <p>Seven Magic Mountains stop and evening walk on the Strip.</p>
+          <span class="tag">Vegas Bound</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="grid2">
+          <div class="info">
+            <h4>Recommended Stop</h4>
+            <ul><li>Seven Magic Mountains</li></ul>
+          </div>
+          <div class="info">
+            <h4>Evening</h4>
+            <ul>
+              <li>Check into hotel (TBA).</li>
+              <li>Walk the Las Vegas Strip.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>13</b><small>MON</small></div>
+        <div class="day-title">
+          <h3>Full Las Vegas Day</h3>
+          <p>Bellagio, Venetian, Sphere, Strip, and optional Hoover Dam.</p>
+          <span class="tag">Vegas Experience</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="grid2">
+          <div class="info">
+            <h4>Main Stops</h4>
+            <ul>
+              <li>Bellagio</li>
+              <li>The Venetian Resort</li>
+              <li>Sphere</li>
+              <li>Las Vegas Strip</li>
+            </ul>
+          </div>
+          <div class="info highlight">
+            <h4>Optional</h4>
+            <ul>
+              <li>Hoover Dam</li>
+              <li>Dinner on the Las Vegas Strip</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>14</b><small>TUE</small></div>
+        <div class="day-title">
+          <h3>Return to Fairfield</h3>
+          <p>Early Las Vegas departure, family dinner, and packing.</p>
+          <span class="tag">Return Drive</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="grid2">
+          <div class="info">
+            <h4>Departure</h4>
+            <ul>
+              <li>Depart Las Vegas around 7:00 AM.</li>
+              <li>Arrive Fairfield approximately 4:00 PM - 6:00 PM.</li>
+            </ul>
+          </div>
+          <div class="info">
+            <h4>Evening</h4>
+            <ul>
+              <li>Family dinner.</li>
+              <li>Packing.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="day-head" onclick="toggleDay(this)">
+        <div class="datebox"><small>JUL</small><b>15</b><small>WED</small></div>
+        <div class="day-title">
+          <h3>Relax Day & Departure</h3>
+          <p>Last-minute shopping at Premium Outlet - Vacaville and New Jersey flight.</p>
+          <span class="tag">Farewell Day</span>
+        </div>
+        <div class="chev">⌄</div>
+      </div>
+      <div class="day-body">
+        <div class="grid2">
+          <div class="info highlight">
+            <h4>Last-Minute Shopping</h4>
+            <ul><li>Premium Outlet - Vacaville</li></ul>
+          </div>
+          <div class="info">
+            <h4>Departure</h4>
+            <ul>
+              <li>Lustre Family Flight</li>
+              <li>10:35 PM</li>
+              <li>Return to New Jersey</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="panel">
+  <h2 style="margin-top:0">Family Travel Checklist</h2>
+  <div class="checklist">
+    <label class="check"><input type="checkbox"> Confirm hotel bookings marked TBA</label>
+    <label class="check"><input type="checkbox"> Buy Universal Studios tickets</label>
+    <label class="check"><input type="checkbox"> Confirm SFO pickup timing</label>
+    <label class="check"><input type="checkbox"> Pack stroller / kid essentials</label>
+    <label class="check"><input type="checkbox"> Bring power banks and chargers</label>
+    <label class="check"><input type="checkbox"> Prepare snacks and water for road trips</label>
+    <label class="check"><input type="checkbox"> Print or save parking confirmations</label>
+    <label class="check"><input type="checkbox"> Check car maintenance before LA/Vegas drive</label>
+    <label class="check"><input type="checkbox"> Prepare family photo outfits</label>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 style="margin-top:0">Trip Notes</h2>
+  <div class="grid2">
+    <div class="info">
+      <h4>Best Photo Moments</h4>
+      <ul>
+        <li>Welcome to Napa Valley Sign</li>
+        <li>Golden Gate Bridge</li>
+        <li>Twin Peaks</li>
+        <li>Universal Studios Globe</li>
+        <li>Santa Monica Pier</li>
+        <li>Seven Magic Mountains</li>
+        <li>Sphere Las Vegas</li>
+      </ul>
+    </div>
+    <div class="info">
+      <h4>Smart Travel Reminders</h4>
+      <ul>
+        <li>Keep Napa relaxed and photo-focused.</li>
+        <li>Leave early for LA and Las Vegas drive days.</li>
+        <li>Reserve extra time for parking in San Francisco and Los Angeles.</li>
+        <li>Keep July 15 light because of the late flight.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  Premium Family Itinerary created for Dra. Cathy and the Lustre Family<br>
+  Hosted by Ariella Marjorie
+</footer>
+
+<script>
+function toggleDay(el){
+  el.parentElement.classList.toggle('open');
+}
+function expandAll(){
+  document.querySelectorAll('.day-card').forEach(card => card.classList.add('open'));
+}
+function collapseAll(){
+  document.querySelectorAll('.day-card').forEach(card => card.classList.remove('open'));
+}
+</script>
+</body>
+</html>
